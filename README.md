@@ -2,6 +2,24 @@
 
 A gathering tracker for FFXI on Ashita v4 (compatible with Ashita 4.0–4.3+).
 
+## About This Fork
+
+This is a maintained fork of the unmaintained [SlowedHaste/HGather](https://github.com/SlowedHaste/HGather) addon (originally by `Hastega`). It consolidates all unmerged upstream pull requests and resolves long-standing open issues:
+
+- **Merged upstream PRs**:
+  - Default item name fixes (`#7` by `italicninja`)
+  - Subtract-greens crash fix (`#8` by `mrhappyasthma`)
+  - Multi-tab H.E.L.M., Hunting, Fishing, inventory tracking, weather, ore eligibility, and fatigue tracking (`#9` by `samson-ffxi`)
+  - Ashita 4.3 ImGui compatibility & fixes (`#13` by `XTayuun`)
+- **Additional fixes & upgrades**:
+  - Full Ashita 4.3+ rendering and font-scaling support (while remaining compatible with Ashita 4.0–4.2)
+  - Fixed `<stnpc>` / `<lastst>` HELM macro detection and chat-spam interference (upstream `#10`)
+  - Fixed item pricing for names containing colons such as Ninja Scrolls (upstream `#11`)
+  - Fixed quest-item false positives like `"Obtained: purple ribbon."` (upstream `#2`)
+  - Fixed outgoing `0x01A` dig packet offset, digging skill reset-to-zero bug, NaN DPM/GPH edge cases, and per-frame memory scanning
+
+## Features
+
 Supports:
 - **Chocobo Digging** (dpm, accuracy actual vs. estimated, Gysahl Greens count & cost, items remaining to fatigue, moon phase/percent, zone weather, ore eligibility, zone empty detection, digging skill & skillups)
 - **H.E.L.M.** — Mining, Excavating, Logging, and Harvesting (swings, tool breaks, remaining tools in inventory, accuracy, optional tool-break cost subtraction, `<t>` / `<stnpc>` / `<lastst>` macro support)
