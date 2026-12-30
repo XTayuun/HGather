@@ -1,4 +1,4 @@
-MoonPhasePercent = T{
+local MoonPhasePercent = T{
     [1] = 100,
     [2] = 98,
     [3] = 95,
@@ -85,7 +85,7 @@ MoonPhasePercent = T{
     [84] = 98
 };
 
-MoonPhase = T{
+local MoonPhase = T{
     [1] = 'Full Moon',
     [2] = 'Full Moon',
     [3] = 'Full Moon',
@@ -172,8 +172,8 @@ MoonPhase = T{
     [84] = 'Full Moon'
 };
 
--- default list of items, do not update this, update in /gather editor
-ItemIndex = T{
+-- default list of items, do not update this, update in /hgather editor
+local ItemIndex = T{
     [1] = "acorn:123",
     [2] = "bone chip:123",
     [3] = "arrowwood log:123",
@@ -245,7 +245,7 @@ ItemIndex = T{
     [69] = "handful of fish scales:123",
     [70] = "high-quality pugil scales:123",
     [71] = "titanictus shell:123",
-    [72] = "wyvern scales:123",
+    [72] = "handful of wyvern scales:123",
     [73] = "adaman ore:123",
     [74] = "ebony log:123",
     [75] = "clump of moko grass:123",
@@ -306,7 +306,7 @@ ItemIndex = T{
     [130] = "danceshroom:123",
     [131] = "sleepshroom:123",
     [132] = "woozyshroom:123",
-    [133] = "silver ore:123",
+    [133] = "chunk of silver ore:123",
     [134] = "philosopher's stone:123",
     [135] = "bag of herb seeds:123",
     [136] = "lauan log:123",
@@ -322,4 +322,91 @@ ItemIndex = T{
     [146] = "kazham pineapple:123",
     [147] = "dryad root:123",
     [148] = "high-quality crab shell:123",
+};
+
+local Weather = T{
+    [0] = 'Clear',
+    [1] = 'Sunshine',
+    [2] = 'Clouds',
+    [3] = 'Fog',
+    [4] = 'Fire',
+    [5] = 'Fire x2',
+    [6] = 'Water',
+    [7] = 'Water x2',
+    [8] = 'Earth',
+    [9] = 'Earth x2',
+    [10] = 'Wind',
+    [11] = 'Wind x2',
+    [12] = 'Ice',
+    [13] = 'Ice x2',
+    [14] = 'Thunder',
+    [15] = 'Thunder x2',
+    [16] = 'Light',
+    [17] = 'Light x2',
+    [18] = 'Dark',
+    [19] = 'Dark x2',
+};
+
+local ImGuiColors = T{
+    -- r, g, b, a
+    -- taken from https://github.com/RaraProjects/metrics/blob/Release/resources/colors.lua
+    WHITE    = { 1.0, 1.0, 1.0, 1.0 },
+    RED      = { 1.0, 0.0, 0.0, 1.0 },
+    GREEN    = { 0.0, 1.0, 0.0, 1.0 },
+    BLUE     = { 0.0, 0.0, 1.0, 1.0 },
+    ORANGE   = { 0.9, 0.6, 0.0, 1.0 },
+    YELLOW   = { 0.9, 1.0, 0.0, 1.0 },
+    BR_GREEN = { 0.2, 1.0, 0.0, 1.0 },
+    PURPLE   = { 0.7, 0.2, 1.0, 1.0 },
+    DIM      = { 0.4, 0.4, 0.4, 1.0 },
+    -- Elements
+    LIGHT    = { 1.0, 1.0, 1.0, 1.0 },
+    DARK     = { 0.9, 0.0, 1.0, 1.0 },
+    FIRE     = { 1.0, 0.0, 0.0, 1.0 },
+    ICE      = { 0.0, 0.7, 1.0, 1.0 },
+    WIND     = { 0.0, 1.0, 0.0, 1.0 },
+    EARTH    = { 0.7, 0.5, 0.0, 1.0 },
+    THUNDER  = { 0.7, 0.2, 1.0, 1.0 },
+    WATER    = { 0.3, 0.5, 0.8, 1.0 },
+};
+
+local WeatherColors = T{
+    ['Clear']      = ImGuiColors.LIGHT,
+    ['Sunshine']   = ImGuiColors.LIGHT,
+    ['Clouds']     = ImGuiColors.LIGHT,
+    ['Fog']        = ImGuiColors.DARK,
+    ['Fire']       = ImGuiColors.FIRE,
+    ['Fire x2']    = ImGuiColors.FIRE,
+    ['Water']      = ImGuiColors.WATER,
+    ['Water x2']   = ImGuiColors.WATER,
+    ['Earth']      = ImGuiColors.EARTH,
+    ['Earth x2']   = ImGuiColors.EARTH,
+    ['Wind']       = ImGuiColors.WIND,
+    ['Wind x2']    = ImGuiColors.WIND,
+    ['Ice']        = ImGuiColors.ICE,
+    ['Ice x2']     = ImGuiColors.ICE,
+    ['Thunder']    = ImGuiColors.THUNDER,
+    ['Thunder x2'] = ImGuiColors.THUNDER,
+    ['Light']      = ImGuiColors.LIGHT,
+    ['Light x2']   = ImGuiColors.LIGHT,
+    ['Dark']       = ImGuiColors.DARK,
+    ['Dark x2']    = ImGuiColors.DARK,
+    ['Unknown']    = ImGuiColors.LIGHT,
+};
+
+local ToolIds = {
+    GYSAHL_GREENS = 4545,
+    PICKAXE       = 605,
+    SICKLE        = 1020,
+    HATCHET       = 1021,
+};
+
+return {
+    MoonPhasePercent = MoonPhasePercent,
+    MoonPhase        = MoonPhase,
+    ItemIndex        = ItemIndex,
+    Weather          = Weather,
+    ImGuiColors      = ImGuiColors,
+    WeatherColors    = WeatherColors,
+    ToolIds          = ToolIds,
 };
